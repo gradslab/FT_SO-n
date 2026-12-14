@@ -1,0 +1,58 @@
+{
+ "G2": {
+  "rel_drift_H_world": 1.4267081459533755e-13,
+  "rel_drift_energy": 2.1973475859412468e-14,
+  "body_rate_convention_err": 2.3196256332928078e-15,
+  "passed": true
+ },
+ "G3": {
+  "cases": {
+   "FxT:1": {
+    "c": 0.817619146411434,
+    "drake_T_entry": 4.994000000000002,
+    "matlab_T_entry": 4.99340916703539,
+    "rel_T": 0.00011832256177065676,
+    "drake_peak_tau": 2.5878569052718308,
+    "matlab_peak_tau": 2.5878569052302,
+    "rel_peak": 1.6086940048364482e-11,
+    "status": "entry"
+   },
+   "FxT:0.5": {
+    "c": 0.808592086440484,
+    "drake_T_entry": 4.994000000000002,
+    "matlab_T_entry": 4.99308838443866,
+    "rel_T": 0.000182575490588909,
+    "drake_peak_tau": 3.956148136406462,
+    "matlab_peak_tau": 3.9561481363619,
+    "rel_peak": 1.1263907755025044e-11,
+    "status": "entry"
+   },
+   "Zou": {
+    "c": 3.62624320965256,
+    "drake_T_entry": 5.218000000000077,
+    "matlab_T_entry": 5.21738005838954,
+    "rel_T": 0.00011882239813842992,
+    "drake_peak_tau": 30.28393707551619,
+    "matlab_peak_tau": 30.2839370755162,
+    "rel_peak": 3.519404035817503e-16,
+    "status": "entry"
+   },
+   "Guan": {
+    "c": 0.976464545351461,
+    "drake_T_entry": 5.000000000000004,
+    "matlab_T_entry": 4.99919017139568,
+    "rel_T": 0.00016199195800907374,
+    "drake_peak_tau": 1.2638854412159615,
+    "matlab_peak_tau": 1.26388544121596,
+    "rel_peak": 1.229788858854047e-15,
+    "status": "entry"
+   }
+  },
+  "passed": true
+ },
+ "G4": {
+  "max_bus_state_deviation": 1.0995301890018855e-09,
+  "compared_until_s": 20.600000000000023,
+  "passed": true
+ }
+}

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuous Finite-Time and Fixed-Time Control on SO(n)</title>
+<meta name="description" content="Any continuous, globally finite-time or fixed-time stabilizing law for double integrators becomes a continuous attitude controller on almost all of SO(n), without switching or resets. Physics-engine experiments on a CubeSat, NASA Astrobee, and two Astrobees as one SO(4) system.">
+<meta property="og:title" content="Continuous Finite-Time and Fixed-Time Control on SO(n)">
+<meta property="og:description" content="Full-image charts turn Euclidean finite-time and fixed-time laws into continuous attitude controllers on SO(n). Code, figures and Drake experiments.">
+<meta property="og:image" content="media/E2_astrobee_benchmark_4laws.jpg">
+<meta name="theme-color" content="#05080f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},svg:{fontCache:"global"}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="brand"><b>FT/FxT</b> on SO(n)</span>
+  <nav>
+    <a href="#idea">Key idea</a>
+    <a href="#demo">Try it</a>
+    <a href="#experiments">Experiments</a>
+    <a href="#versus">Head to head</a>
+    <a href="#figures">Figures</a>
+    <a href="#reproduce">Reproduce</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/gradslab/FT_SO-n" aria-label="Code on GitHub">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    <span>Code</span></a>
+  <button id="theme" class="iconbtn" type="button" aria-label="Switch colour theme">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><span>Dark</span></button>
+</header>
+
+<!-- ================================================================ hero -->
+<section class="hero">
+  <video src="media/hero_so4_pair.mp4" poster="media/hero_so4_pair.jpg" autoplay loop muted playsinline aria-hidden="true"></video>
+  <div class="hero-inner">
+    <div class="chip"><span class="dot"></span>Manuscript in preparation</div>
+    <h1>Continuous Finite-Time and<br>Fixed-Time Control on SO(n)</h1>
+    <p class="authors"><span>Adeel Akhtar</span><span>Sajid Saleem</span><span>Eric Feron</span></p>
+    <p class="tagline">Take any continuous law that stabilizes double integrators in finite or fixed time. Read it through the right chart, and it
+      becomes a continuous attitude controller on almost every attitude of SO(n), for every n &ge; 2. No switching, no resets, and the settling
+      time carries over exactly.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/gradslab/FT_SO-n"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code and data</a>
+      <a class="btn" href="#idea">The key idea</a>
+      <a class="btn" href="#versus">Against the baselines</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="stats reveal">
+    <div class="stat"><div class="n">any n</div><div class="k">one construction for SO(3), SO(4) and beyond, shown on a CubeSat, an Astrobee, and two Astrobees as one SO(4) system</div></div>
+    <div class="stat"><div class="n">0</div><div class="k">switches, resets or hybrid logic. A continuous static feedback on an invariant set of almost every attitude</div></div>
+    <div class="stat"><div class="n">{{zou_peak_ratio}}&times;</div><div class="k">less peak torque than the exact fixed-time law of Zou et al., with first-entry times matched to within 5%, in the paper&rsquo;s single benchmark trial</div></div>
+    <div class="stat"><div class="n">{{e1_ratio_gap}}</div><div class="k">gap between the closed-form, chart-dependent settling-time ratio and its Drake measurement on the CubeSat</div></div>
+  </div>
+
+  <!-- ============================================================ key idea -->
+  <section class="sec" id="idea">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><b>01</b> &nbsp;Key idea</span>
+      <h2>The chart has to cover <em class="g">all of</em> &#8477;<sup>m</sup></h2>
+      <p>Feedback linearization through attitude coordinates is a natural way to reuse Euclidean finite-time and fixed-time laws on
+        rotations. It hides one question. Does the closed loop stay inside the coordinates it is written in?</p>
+    </div>
+    <div class="flow">
+      <div class="card step reveal">
+        <div class="num">STEP 1</div>
+        <h3>Linearize through a chart</h3>
+        <p>A chart \(\xi=\alpha(R)\) sends an attitude to \(\mathbb{R}^m\), with \(m=n(n-1)/2\). In the chart, the rotational dynamics
+          become \(m\) double integrators, so any Euclidean finite-time or fixed-time law \(v(\xi,\dot\xi)\) can be applied.</p>
+        <div class="math">\(\ddot\xi = v(\xi,\dot\xi),\qquad \xi\in\mathbb{R}^m\)</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+      <div class="card step bad reveal">
+        <div class="num">THE TRAP</div>
+        <h3>A global law ignores the chart</h3>
+        <p>If the chart image is a proper subset, such as the ball \(\|\xi\|&lt;\pi\) of the logarithmic chart on SO(3), trajectories can leave it and
+          the attitude controller stops being defined. Under any continuous law, an open image with free velocities is invariant if and only if it is all of \(\mathbb{R}^m\).</p>
+        <div class="math">\(\text{invariant}\iff\alpha(\text{domain})=\mathbb{R}^m\)</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+      <div class="card step good reveal">
+        <div class="num">THE FIX</div>
+        <h3>Use a full-image chart</h3>
+        <p>Full-image charts, such as the Cayley chart and a radial family around it, cover every rotation without eigenvalue \(-1\).
+          Each continuous law that stabilizes the double integrators globally in finite or fixed time then becomes a continuous attitude law. Its settling time from a state equals that of the Euclidean law from the corresponding chart state.</p>
+        <div class="math">\(\mathcal{U}=\{R\in SO(n):\ \det(I+R)\neq 0\}\)</div>
+      </div>
+    </div>
+    <p class="center note reveal" style="margin-top:1.6rem">The excluded set has measure zero, so the guarantees are almost global. The chart becomes a design knob:
+      it does not change which controllers are possible, but for a given Euclidean law it shapes the transients, the settling times and the control effort.</p>
+  </section>
+
+  <!-- ============================================================ demo -->
+  <section class="sec" id="demo">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><b>02</b> &nbsp;Try it</span>
+      <h2>Leave the chart, or never notice it</h2>
+      <p>One rotation axis, the same initial state and the same Euclidean law, read through two different charts. The left chart ends at
+        \(\pm\pi\). The right chart covers all of \(\mathbb{R}\). Push the initial rate up and watch the left one run out of coordinates.</p>
+    </div>
+    <div class="card demo reveal">
+      <div class="demo-grid">
+        <div class="pane">
+          <h3><span class="tag">proper image</span>Logarithmic chart</h3>
+          <div class="sub">\(\xi=\theta\), image \((-\pi,\pi)\)</div>
+          <canvas id="cvL" aria-label="dial and chart coordinate for the logarithmic chart"></canvas>
+          <div id="stL" class="status">&nbsp;</div>
+        </div>
+        <div class="pane">
+          <h3><span class="tag">full image</span>Radial chart</h3>
+          <div class="sub">\(\xi=x(1+x^2)^{(\gamma-1)/2}\), \(x=2\tan(\theta/2)\), image \(\mathbb{R}\)</div>
+          <canvas id="cvR" aria-label="dial and chart coordinate for the radial chart"></canvas>
+          <div id="stR" class="status">&nbsp;</div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="ctl"><label>Euclidean law</label>
+          <div class="seg" id="lawsel"><button data-k="linear" type="button">Linear</button><button data-k="FT" type="button">Finite-time</button><button data-k="FxT" class="on" type="button">Fixed-time</button></div></div>
+        <div class="ctl"><label for="th0">Initial angle <b id="th0v"></b></label><input id="th0" type="range" min="-175" max="175" step="1" value="150"></div>
+        <div class="ctl"><label for="w0">Initial rate <b id="w0v"></b></label><input id="w0" type="range" min="-8" max="8" step="0.1" value="5"></div>
+        <div class="ctl"><button id="dplay" class="play" type="button">Play</button></div>
+      </div>
+      <div class="controls" style="grid-template-columns:1fr;border-top:0;padding-top:0;margin-top:.8rem">
+        <div class="ctl"><label for="gam">Radial chart exponent γ (right panel) <b id="gamv"></b></label><input id="gam" type="range" min="0.25" max="2" step="0.05" value="1"></div>
+      </div>
+      <p class="note center" style="margin:1.1rem 0 0">Gains of the paper: linear \((2,\,2.5)\), finite-time \(p=0.65\), fixed-time \(p_\pm=(0.65,\,1.35)\). Integrated in your browser with RK4.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ experiments -->
+  <section class="sec" id="experiments">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><b>03</b> &nbsp;Physics engine</span>
+      <h2>Models of real platforms, unchanged controllers</h2>
+      <p>The paper's laws, ported line by line from its MATLAB code and checked against it to \(10^{-14}\), drive simulated models of real vehicles
+        in the Drake physics engine, with their published mass properties and actuator limits. The limits are met by exact time rescaling, never by saturation.</p>
+    </div>
+    <div class="card media wide reveal">
+      <video src="media/E2_astrobee_benchmark_4laws.mp4" poster="media/E2_astrobee_benchmark_4laws.jpg" controls loop muted playsinline preload="metadata"></video>
+      <div class="cap"><span class="tag">SO(3)</span><span class="tag">NASA Astrobee</span>
+        <h3>Four laws, one robot, the paper's benchmark</h3>
+        <p>Both proposed charts and the two published laws track the same moving reference from the same 117&deg; error inside the ISS Kibo
+          module. Gains are rescaled with the paper&rsquo;s protocol so that the four first-entry times nearly coincide.</p>
+        <div class="kv"><span>first entry, undilated: <b>{{e2_T_p1}} s</b> · <b>{{e2_T_p2}} s</b> · <b>{{e2_T_zou}} s</b> · <b>{{e2_T_guan}} s</b></span><span>peak angular acceleration demanded: <b>{{e2_alpha_p1}}</b> vs Zou <b>{{e2_alpha_zou}} rad/s&sup2;</b></span></div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card media reveal">
+        <video src="media/E1_cubesat_chart_comparison.mp4" poster="media/E1_cubesat_chart_comparison.jpg" controls loop muted playsinline preload="metadata"></video>
+        <div class="cap"><span class="tag">chart as a knob</span><span class="tag">3U CubeSat</span>
+          <h3>Same law, two charts, a predicted speed-up</h3>
+          <p>A 3U CubeSat with deployed wings and three reaction wheels slews 165&deg;. Only the chart changes. The ratio of settling times
+            is predicted in closed form.</p>
+          <div class="kv"><span>measured <b>{{e1_ratio_meas}}</b></span><span>predicted <b>{{e1_ratio_pred}}</b></span><span>peak wheel speed <b>{{e1_rpm_max}} rpm</b></span></div>
+        </div>
+      </div>
+      <div class="card media reveal">
+        <video src="media/E3_astrobee_so3_tracking.mp4" poster="media/E3_astrobee_so3_tracking.jpg" controls loop muted playsinline preload="metadata"></video>
+        <div class="cap"><span class="tag">tracking</span><span class="tag">NASA Astrobee</span>
+          <h3>Fixed-time tracking inside the ISS</h3>
+          <p>Astrobee tracks the paper's moving reference with the fixed-time law and the Cayley chart, inside the flight envelope of the
+            ISS nominal mode.</p>
+          <div class="kv"><span>first entry <b>{{e3_T}} s</b></span><span>peak |ω| <b>{{e3_rate}} rad/s</b> of 0.1745</span></div>
+        </div>
+      </div>
+      <div class="card media reveal">
+        <video src="media/E4_astrobee_pair_so4_beta0.mp4" poster="media/E4_astrobee_pair_so4_beta0.jpg" controls loop muted playsinline preload="metadata"></video>
+        <div class="cap"><span class="tag">SO(4)</span><span class="tag">two Astrobees</span>
+          <h3>SO(4) is a pair of rigid bodies</h3>
+          <p>Two unit quaternions \((p,q)\) give the rotation \(x\mapsto p\,x\,\bar q\) of \(\mathbb{R}^4\). One coupled SO(4) law therefore
+            drives Bumble and Honey together. Polynomial chart \(\beta=0\).</p>
+          <div class="kv"><span>both settle at <b>{{e4_T_b0}} s</b></span><span>from <b>{{e4_init_b}}&deg;</b> and <b>{{e4_init_h}}&deg;</b></span></div>
+        </div>
+      </div>
+      <div class="card media reveal">
+        <video src="media/E4_astrobee_pair_so4_beta0p04.mp4" poster="media/E4_astrobee_pair_so4_beta0p04.jpg" controls loop muted playsinline preload="metadata"></video>
+        <div class="cap"><span class="tag">SO(4)</span><span class="tag">chart deformation</span>
+          <h3>A deformed chart, the same guarantee</h3>
+          <p>The same pair and initial state with the polynomial chart \(\beta=0.04\). The chart margin \(\sigma_{\min}(I+R)\) never drops
+            below its initial value, {{e4_sigma}}.</p>
+          <div class="kv"><span>both settle at <b>{{e4_T_b4}} s</b></span><span>matches MATLAB to <b>{{g5_att}}</b> rad</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ head to head -->
+  <section class="sec" id="versus">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><b>04</b> &nbsp;Head to head</span>
+      <h2>Nearly the same settling time, very different effort</h2>
+      <p>The proposed fixed-time law with the Cayley chart against a published baseline. Same Astrobee, same reference, same initial
+        error, gains rescaled with the paper&rsquo;s protocol so that the first-entry times nearly coincide. The videos play in sync.</p>
+    </div>
+    <div class="center reveal" style="margin-bottom:1.4rem">
+      <div class="seg" id="bsel"><button data-k="zou" type="button">vs Zou et al. 2020</button><button data-k="guan" type="button">vs Guan et al. 2025</button></div>
+    </div>
+    <div id="versusbox" class="reveal" data-baselines='{{baselines_json}}'>
+      <div class="versus" id="versus-grid">
+        <div class="vbox p"><span class="lab">Proposed · fixed-time, Cayley chart</span>
+          <video id="vL" src="media/E2_single_proposed_gamma1.mp4" poster="media/E2_single_proposed_gamma1.jpg" muted playsinline preload="auto"></video></div>
+        <div class="vs">vs</div>
+        <div class="vbox"><span class="lab" id="rlab"></span>
+          <video id="vR" muted playsinline preload="auto"></video></div>
+      </div>
+      <div class="transport"><button id="vplay" class="play" type="button">Play</button><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="scrub both videos"><span class="t" id="tlab">0.0 s</span></div>
+    </div>
+    <div class="butterfly card reveal" id="butterfly">
+      <div class="bf-head"><div>Proposed, γ = 1</div><div>paper benchmark</div><div id="bfname"></div></div>
+      <div class="bf-row" data-m="peak"><div class="bar l" data-w="0"><i></i><span></span></div><div class="metric">peak torque<small>max ‖τ‖, N m</small></div><div class="bar r" data-w="0"><i></i><span></span></div></div>
+      <div class="bf-row" data-m="energy"><div class="bar l" data-w="0"><i></i><span></span></div><div class="metric">control energy<small>∫‖τ‖² dt, N² m² s</small></div><div class="bar r" data-w="0"><i></i><span></span></div></div>
+      <div class="bf-row" data-m="alpha"><div class="bar l" data-w="0"><i></i><span></span></div><div class="metric">peak acceleration on Astrobee<small>max |α|, rad/s²</small></div><div class="bar r" data-w="0"><i></i><span></span></div></div>
+      <div class="bf-row" data-m="time"><div class="bar l" data-w="0"><i></i><span></span></div><div class="metric">first entry<small>error ball 10⁻³, s</small></div><div class="bar r" data-w="0"><i></i><span></span></div></div>
+      <p class="verdict" id="verdict"></p>
+      <p class="note center" style="margin:0">Torque, energy and first entry: the paper's benchmark (inertia diag(0.8, 1.1, 1.4) kg m²) regenerated in MATLAB, with peak torque and first entry confirmed in Drake. Acceleration: the Drake run on Astrobee.
+        This is the paper's single nominal trial with documented parameter choices for the baselines, not a claim of uniform superiority or optimal tuning.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ figures -->
+  <section class="sec" id="figures">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><b>05</b> &nbsp;Figures</span>
+      <h2>Every figure, regenerated from code</h2>
+      <p>The five figures of the manuscript are produced by <code>matlab/reproduce_paper.m</code> from initial conditions alone. No
+        stored trajectory is read. The physics-engine figures below them come from the Drake runs above.</p>
+    </div>
+    <div class="figs">
+      <figure class="fig reveal"><div class="plate"><img src="figs/paper_fig1.png" alt="chart-domain obstruction" loading="lazy"></div>
+        <figcaption><b>Fig. 1.</b> Three globally stabilizing Euclidean laws leave the logarithmic chart image (dotted lines at ±π).</figcaption></figure>
+      <figure class="fig reveal"><div class="plate"><img src="figs/paper_fig4.png" alt="SO(4) stabilization" loading="lazy"></div>
+        <figcaption><b>Fig. 4.</b> Fixed-time stabilization on SO(4) for two polynomial charts.</figcaption></figure>
+      <figure class="fig full reveal"><div class="plate"><img src="figs/paper_fig2.png" alt="radial chart comparison" loading="lazy"></div>
+        <figcaption><b>Fig. 2.</b> The chart exponent γ orders settling times as predicted, and changes peak acceleration.</figcaption></figure>
+      <figure class="fig full reveal"><div class="plate"><img src="figs/paper_fig3.png" alt="boundary study" loading="lazy"></div>
+        <figcaption><b>Fig. 3.</b> Acceleration near the excluded set, against the necessary invariance bound.</figcaption></figure>
+      <figure class="fig full reveal"><div class="plate"><img src="figs/paper_fig5.png" alt="benchmark against published laws" loading="lazy"></div>
+        <figcaption><b>Fig. 5.</b> Rigid-body tracking with approximately matched first-entry times: the two proposed charts, Zou et al. and Guan et al.</figcaption></figure>
+      <figure class="fig full reveal"><div class="plate"><img src="figs/phys_e2.png" alt="Drake benchmark on Astrobee" loading="lazy"></div>
+        <figcaption><b>Drake, Astrobee.</b> The same benchmark on Astrobee: tracking error, and the angular acceleration each law demands with matched gains.</figcaption></figure>
+      <figure class="fig reveal"><div class="plate"><img src="figs/phys_e1.png" alt="Drake chart comparison on the CubeSat" loading="lazy"></div>
+        <figcaption><b>Drake, CubeSat.</b> Two charts, one law. The measured settling-time ratio sits on the closed-form prediction.</figcaption></figure>
+      <figure class="fig reveal"><div class="plate"><img src="figs/phys_e4.png" alt="Drake SO(4) pair" loading="lazy"></div>
+        <figcaption><b>Drake, two Astrobees.</b> Attitude errors of both robots and the SO(4) chart margin.</figcaption></figure>
+    </div>
+
+    <h3 class="center reveal" style="margin:4rem 0 1.2rem;font-size:1.25rem">The benchmark table in MATLAB and in Drake</h3>
+    <div class="tablewrap reveal">
+      <table>
+        <thead><tr><th class="l">law</th><th>matched gain c</th><th>first entry, MATLAB [s]</th><th>first entry, Drake [s]</th><th>peak ‖τ‖, MATLAB [N m]</th><th>peak ‖τ‖, Drake [N m]</th><th>∫‖τ‖² dt, MATLAB</th></tr></thead>
+        <tbody>{{table1_rows}}</tbody>
+      </table>
+    </div>
+    <p class="note center reveal" style="margin-top:.9rem">The MATLAB values agree with the table of the manuscript to every printed digit. Drake records entry on a 1 ms grid.</p>
+  </section>
+
+  <!-- ============================================================ verification -->
+  <section class="sec" id="verify">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><b>06</b> &nbsp;Verification</span>
+      <h2>Five gates before any animation</h2>
+      <p>Every animation is rendered only after the physics simulation passes these checks against the paper's own MATLAB code.</p>
+    </div>
+    <div class="gates">
+      <div class="card gate reveal"><div class="id">G1</div><div class="ok">&check;</div><h3>Port = MATLAB</h3><p>{{g1_n}} random states, worst relative error {{g1_err}}</p></div>
+      <div class="card gate reveal"><div class="id">G2</div><div class="ok">&check;</div><h3>Physics conserves</h3><p>momentum drift {{g2_h}}, energy drift {{g2_e}} in a free tumble with spinning wheels</p></div>
+      <div class="card gate reveal"><div class="id">G3</div><div class="ok">&check;</div><h3>Benchmark reproduced</h3><p>Drake peak torque equals MATLAB to {{g3_peak}} for all four laws</p></div>
+      <div class="card gate reveal"><div class="id">G4</div><div class="ok">&check;</div><h3>Wheels are exact</h3><p>wheeled CubeSat = rigid-body model to {{g4_dev}}</p></div>
+      <div class="card gate reveal"><div class="id">G5</div><div class="ok">&check;</div><h3>SO(4) pair = paper</h3><p>two Astrobees follow the MATLAB SO(4) traces to {{g5_att}} rad</p></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ reproduce -->
+  <section class="sec" id="reproduce">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><b>07</b> &nbsp;Reproduce</span>
+      <h2>From a clean clone</h2>
+      <p>The MATLAB package regenerates the figures and the benchmark table of the paper in about four minutes. The Drake pipeline regenerates every
+        number, animation and figure on this page. The page itself is built from those outputs.</p>
+    </div>
+<pre class="reveal"><code><span class="c"># paper figures and table (MATLAB R2024b or newer)</span>
+git clone https://github.com/gradslab/FT_SO-n.git && cd FT_SO-n
+(cd matlab && matlab -batch reproduce_paper)
+
+<span class="c"># physics engine (Python 3.12, Drake 1.46, ffmpeg)</span>
+python3 -m pip install -r physics/requirements.txt
+bash physics/reproduce.sh            <span class="c"># gates, experiments, animations, summary</span>
+
+<span class="c"># this page</span>
+python3 tools/build_site.py</code></pre>
+  </section>
+
+  <!-- ============================================================ cite -->
+  <section class="sec" id="cite">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><b>08</b> &nbsp;Citation</span>
+      <h2>Manuscript in preparation</h2>
+      <p>This page shares the key idea, the code and the simulations ahead of the paper. A citation entry will appear here when the
+        manuscript is public.</p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Astrobee meshes and the ISS interior: NASA <a href="https://github.com/nasa/astrobee_media">astrobee_media</a> (Apache-2.0 and NASA Media Usage Guidelines).
+      CubeSat bus: NASA 3D Resources, CubeSat MiRaTA (NASA/Christopher R. Meaney). Earth: NASA Blue Marble. Physics and rendering:
+      <a href="https://drake.mit.edu">Drake</a>.</p>
+    <p>Robots appear for illustration of the controllers only. No endorsement by NASA or by the authors of the baseline methods is implied.</p>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

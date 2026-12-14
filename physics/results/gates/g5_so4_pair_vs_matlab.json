@@ -1,0 +1,26 @@
+{
+ "beta=0.0": {
+  "max_abs_diff_attitude": 4.208272155192816e-06,
+  "max_abs_diff_rate": 4.1497206959784094e-05,
+  "max_abs_diff_input": 0.0014512885595634462,
+  "max_attitude": 2.62113732655668,
+  "max_rate": 1.28218865137937,
+  "max_input": 3.07214379490434,
+  "T_entry_drake_undilated": 4.328999999999625,
+  "T_entry_matlab": 4.3305,
+  "rel_T": 0.0003463803256840707,
+  "passed": true
+ },
+ "beta=0.04": {
+  "max_abs_diff_attitude": 6.78786722430047e-06,
+  "max_abs_diff_rate": 3.143489298762514e-05,
+  "max_abs_diff_input": 0.0089481851505675,
+  "max_attitude": 2.62113732655668,
+  "max_rate": 1.77158121135385,
+  "max_input": 2.39294044762899,
+  "T_entry_drake_undilated": 4.268999999999638,
+  "T_entry_matlab": 4.2697,
+  "rel_T": 0.00016394594476485975,
+  "passed": true
+ }
+}

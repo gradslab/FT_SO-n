@@ -1,0 +1,10 @@
+# Python 3.12; ffmpeg must be on PATH for the GIF/MP4 encoding
+drake==1.46.0
+numpy>=2.0
+scipy>=1.15
+matplotlib>=3.9
+pillow>=10.3
+trimesh>=5.1
+pycollada>=0.9      # only for assets/convert_astrobee.py
+pygltflib>=1.16     # only for the asset scripts
+pymupdf>=1.24       # only for tools/build_site.py (paper-figure PDFs to PNG)
